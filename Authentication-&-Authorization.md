@@ -61,7 +61,7 @@ sequenceDiagram
 
 ## Achieving Security
 
-We want to ensure a secure user experience, as banking is a very sensitive application. Here is how we achieve this in our application.
+We want to ensure a secure user experience, as banking is a very sensitive application. Here is how we achieve this in our application through authentication and authorization.
 
 ### Next Auth
 * Password Hashing 
@@ -71,7 +71,7 @@ We want to ensure a secure user experience, as banking is a very sensitive appli
 
 ### Firebase
 * Data Encryption
-* RBAC Implementation
+* RBAC Implementation (Fine grained access controls so that users can't access data outside their scope)
 
 ## Helpful Resources
 
