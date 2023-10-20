@@ -26,6 +26,39 @@ Frontend Pages and Routes
 * `/settings` - Account Settings (Authorized state)
 * `/` - Home page (Unauthorized state)
 
+
+### OAuth2 and Third-Party Providers
+In addition to basic email/password authentication, we plan to implement OAuth2 for social login functionality. This will initially include Google as a provider but can be extended to others like Facebook, Twitter, etc. This is achieved through a separate routing shown in the sequence diagram below (modified from next-auth).
+
+```mermaid
+sequenceDiagram
+    participant Browser
+    participant App Server
+    participant Auth Server (Google)
+    Note left of Browser: User clicks on "Sign in"
+    Browser->>App Server: GET<br/>"api/auth/signin"
+    App Server->>App Server: Computes the available<br/>sign in providers<br/>from the "providers" option
+    App Server->>Browser: Redirects to Sign in page
+    Note left of Browser: Sign in options<br/>are shown the user<br/>(Google, Twitter, etc...)
+    Note left of Browser: User clicks on<br/>"Sign in with Google"
+    Browser->>App Server: POST<br/>"api/auth/signin/google"
+    App Server->>App Server: Computes sign in<br/>options for Google<br/>(scopes, callback URL, etc...)
+    App Server->>Auth Server (Google): GET<br/>"accounts.google.com/o/oauth2/auth"
+    Note left of Auth Server (Google): Sign in options<br> are supplied as<br/>query params<br/>(clientId, <br/>scope, etc...)
+    Auth Server (Google)->>Browser: Shows sign in page<br/>in accounts.google.com<br/>to the user
+    Note left of Browser: User inserts their<br/>credentials in Google
+    Browser->>Auth Server (Google): Google validates the inserted credentials
+    Auth Server (Google)->>Auth Server (Google): Generates one time access code<br/>and calls callback<br>URL defined in<br/>App settings
+    Auth Server (Google)->>App Server: GET<br/>"api/auth/google/callback?code=123"
+    App Server->>App Server: Grabs code<br/>to exchange it for<br/>access token
+    App Server->>Auth Server (Google): POST<br/>"accounts.google.com/o/oauth2/token"<br/>{code: 123}
+    Auth Server (Google)->>Auth Server (Google): Verifies code is<br/>valid and generates<br/>access token
+    Auth Server (Google)->>App Server: { access_token: 16C7x... }
+    App Server->>App Server: Generates JWT<br/>and stores session
+    App Server->>Browser: You're now logged in!
+```
+
+
 ## Achieving Security
 
 We want to ensure a secure user experience, as banking is a very sensitive application. Here is how we achieve this in our application.
