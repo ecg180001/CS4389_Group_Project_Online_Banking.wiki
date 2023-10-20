@@ -73,6 +73,10 @@ We want to ensure a secure user experience, as banking is a very sensitive appli
 * Data Encryption
 * RBAC Implementation (Fine grained access controls so that users can't access data outside their scope)
 
+### NoSQL FireStore Database Structure
+![Untitled Diagram drawio (2)](https://github.com/ecg180001/CS4389_Group_Project_Online_Banking/assets/55713679/76058cbe-9d13-4617-b036-5def84ccf790)
+
+
 ## Helpful Resources
 
 - [Next.js Documentation](https://nextjs.org/docs)
