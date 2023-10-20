@@ -54,7 +54,7 @@ sequenceDiagram
     App Server->>Auth Server (Google): POST<br/>"accounts.google.com/o/oauth2/token"<br/>{code: 123}
     Auth Server (Google)->>Auth Server (Google): Verifies code is<br/>valid and generates<br/>access token
     Auth Server (Google)->>App Server: { access_token: 16C7x... }
-    App Server->>App Server: Generates JWT<br/>and stores session
+    App Server->>App Server: Generates JWT and<br/>stores session in firebase
     App Server->>Browser: You're now logged in!
 ```
 
