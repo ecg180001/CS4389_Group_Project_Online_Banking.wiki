@@ -73,16 +73,6 @@ We want to ensure a secure user experience, as banking is a very sensitive appli
 * Data Encryption
 * RBAC Implementation (Fine grained access controls so that users can't access data outside their scope)
 
-### NoSQL FireStore Database Structure
-![Untitled Diagram drawio (2)](https://github.com/ecg180001/CS4389_Group_Project_Online_Banking/assets/55713679/76058cbe-9d13-4617-b036-5def84ccf790)
-
-- Users is the main collection
-    - User_id is a subcollection under User
-        - Accounts is a subcollection under User_id
-            - Account_id is a subcollection under Accounts
-                - Transactions is a subcollection under Account
-                    - Transaction_id is a subcollection under Transactions
-
 
 ## Helpful Resources
 
